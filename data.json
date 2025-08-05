@@ -1,0 +1,67 @@
+{
+  "nodes": [
+    {
+      "id": "Client Intake", "type": "Client", "layout": {"stream": 0},
+      "startDate": "2023-10-01", "endDate": "2023-10-05",
+      "details": "Client requires Housing support from RSL."
+    },
+    { "id": "Housing Case Manager", "type": "CaseManager", "details": "Role: Housing Specialist" },
+    { "id": "RCV Officer", "type": "CaseManager", "details": "Role: RCV & Social Housing Officer" },
+    { "id": "Anne (Housing Manager)", "type": "CaseManager", "details": "Role: Housing Approval Team" },
+    { "id": "Claims Officer", "type": "CaseManager", "details": "Role: Claims Specialist" },
+    { "id": "Wellbeing Case Manager", "type": "CaseManager", "details": "Role: Wellbeing Specialist" },
+    {
+      "id": "Initial Housing Assessment", "type": "Case", "layout": {"stream": 1}, "caseManagerId": "Housing Case Manager",
+      "startDate": "2023-10-05", "endDate": "2023-11-01",
+      "plannedEndDate": "2023-11-01",
+      "room": null,
+      "details": "Assessment to identify what type of Housing Support the client requires."
+    },
+    {
+      "id": "Transitional Housing Case", "type": "Case", "case_sub_type": "Transitional Housing", "layout": {"stream": 1}, "caseManagerId": "Housing Case Manager",
+      "startDate": "2023-11-01", "endDate": "2024-05-01",
+      "plannedEndDate": "2024-05-01",
+      "room": "Village Unit 7B",
+      "details": "Requires approval from 'Anne (Housing Manager)'.<br/>Work Items include PWI Assessments, Support Plans, and Room Inspections.",
+      "plannedAbsences": [
+        { "reason": "Family Visit", "startDate": "2024-02-15", "endDate": "2024-03-15" }
+      ]
+    },
+    {
+      "id": "RCV Case", "type": "Case", "case_sub_type": "RCV", "layout": {"stream": 1}, "caseManagerId": "RCV Officer",
+      "startDate": "2024-05-01", "endDate": "2024-11-01",
+      "plannedEndDate": "2024-12-01",
+      "room": "Private Rental",
+      "details": "Rent Choice Veteran (RCV) support.<br/>Work Items include DCJ Application Forms, Supporting Documents, and Property Search."
+    },
+    {
+      "id": "Post-Exit RCV Outreach", "type": "Case", "case_sub_type": "Outreach RCV", "layout": {"stream": 1}, "caseManagerId": "RCV Officer",
+      "startDate": "2024-11-01", "endDate": "2025-02-01",
+      "plannedEndDate": "2025-02-01",
+      "room": null,
+      "details": "Post-exit support after RCV program. Includes monthly check-ins."
+    },
+    {
+      "id": "Wellbeing Support", "type": "Case", "case_sub_type": "Wellbeing", "layout": {"stream": 2}, "caseManagerId": "Wellbeing Case Manager",
+      "startDate": "2024-01-15", "endDate": "2024-03-15",
+      "plannedEndDate": "2024-03-15",
+      "room": null,
+      "details": "Linkage to Wellbeing Team for additional support."
+    },
+    {
+      "id": "Claims Case", "type": "Case", "case_sub_type": "Claims", "layout": {"stream": 3}, "caseManagerId": "Claims Officer",
+      "startDate": "2023-10-15", "endDate": "2024-03-01",
+      "plannedEndDate": "2024-03-01",
+      "room": null,
+      "details": "Linkage to Claims Team for advocacy and support."
+    }
+  ],
+  "links": [
+    { "source": "Client Intake", "target": "Initial Housing Assessment" },
+    { "source": "Client Intake", "target": "Claims Case" },
+    { "source": "Initial Housing Assessment", "target": "Transitional Housing Case" },
+    { "source": "Transitional Housing Case", "target": "RCV Case" },
+    { "source": "Transitional Housing Case", "target": "Wellbeing Support" },
+    { "source": "RCV Case", "target": "Post-Exit RCV Outreach" }
+  ]
+}
